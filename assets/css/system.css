@@ -933,6 +933,654 @@ button, input, select, textarea {
   .live-panel { padding: 0.85rem 0.9rem 0.9rem; }
 }
 
+/* ============================================================
+   UNIQUE PAGE FORMATS & MOTION GRAPHICS
+   Each of the 5 pages has its own palette, layout, and motion.
+   ============================================================ */
+
+/* ---------- 1. HOME: Kinetic Marquee & Timeline ---------- */
+.marquee {
+  background: var(--ink);
+  color: var(--bone);
+  overflow: hidden;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  padding: 0.95rem 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  gap: 3rem;
+  animation: marquee-scroll 28s linear infinite;
+}
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  white-space: nowrap;
+}
+.marquee__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brass);
+  display: inline-block;
+}
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.how--timeline .how__list {
+  position: relative;
+  padding-left: 2.5rem;
+  border-left: 2px solid var(--line-strong);
+}
+.how--timeline .how__row {
+  position: relative;
+  padding: var(--s3) 0 var(--s4);
+  transition: transform 0.35s var(--ease-out), opacity 0.45s ease;
+}
+.how--timeline .how__row::before {
+  content: "";
+  position: absolute;
+  left: -2.92rem;
+  top: 2.05rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--bone);
+  border: 2px solid var(--ink);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.how--timeline .how__row:hover::before,
+.how--timeline .how__row.is-active::before {
+  background: var(--brass);
+  transform: scale(1.25);
+}
+
+/* ---------- 2. PRODUCT: Dark Engineering Blueprint Lab ---------- */
+body.page--product {
+  --bone: #0B1016;
+  --limestone: #121A24;
+  --ink: #E6EDF3;
+  --ink-soft: #B4C0CC;
+  --muted: #8494A6;
+  --line: rgba(230, 237, 243, 0.14);
+  --line-strong: rgba(230, 237, 243, 0.32);
+  --accent: #E08A4B;
+  --cyan: #4ECDC4;
+  background-image:
+    linear-gradient(to right, rgba(78, 205, 196, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(78, 205, 196, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+body.page--product .site-nav {
+  background: rgba(11, 16, 22, 0.88);
+  border-bottom-color: var(--line);
+}
+body.page--product .btn {
+  background: var(--accent);
+  color: #0B1016;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+body.page--product .btn:hover { background: #F09C5E; }
+body.page--product .cta-band {
+  background: var(--limestone);
+  border-top: 1px solid var(--line);
+}
+
+.blueprint-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  color: var(--cyan);
+  border: 1px solid rgba(78, 205, 196, 0.35);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: var(--s2);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.blueprint-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+
+.workbench {
+  padding: var(--s5) 0 var(--s6);
+}
+.workbench__grid {
+  width: var(--wrap);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--s5);
+  align-items: start;
+}
+.workbench__chapters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+.chapter-card {
+  background: rgba(18, 26, 36, 0.82);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-strong);
+  padding: var(--s3);
+  border-radius: 4px;
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-out), background 0.25s ease;
+}
+.chapter-card:hover,
+.chapter-card.is-active {
+  border-left-color: var(--accent);
+  background: rgba(24, 34, 48, 0.96);
+  transform: translateX(4px);
+}
+.chapter-card__kicker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
+}
+.chapter-card__price {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  color: var(--cyan);
+  margin: var(--s2) 0 0;
+  font-weight: 600;
+}
+.workbench__sticky {
+  position: sticky;
+  top: calc(var(--nav-h) + 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.workbench__sticky .stage {
+  height: 54vh;
+  min-height: 360px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #080C10;
+}
+.workbench__sticky .stage__sticky { height: 100%; }
+.workbench__sticky .live-panel {
+  position: static;
+  width: 100%;
+  background: rgba(18, 26, 36, 0.92);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding: 0.85rem;
+}
+.workbench__sticky .live-panel__note { display: none; }
+.workbench__sticky .live-panel__rows {
+  display: contents;
+}
+.workbench__sticky .live-panel__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.4rem 0.5rem;
+  border: 0;
+  border-top: 2px solid var(--line);
+  font-size: 0.72rem;
+}
+.workbench__sticky .live-panel__row.is-done {
+  border-top-color: var(--cyan);
+}
+.workbench__sticky .live-panel__status[data-status="Done"] {
+  color: var(--cyan);
+}
+
+.terminal-lab {
+  background: #070A0E;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.terminal-lab__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  background: #121820;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  color: var(--muted);
+}
+.terminal-lab__dots {
+  display: flex;
+  gap: 0.4rem;
+}
+.terminal-lab__dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  display: block;
+}
+.terminal-lab__run {
+  background: rgba(78, 205, 196, 0.14);
+  color: var(--cyan);
+  border: 1px solid rgba(78, 205, 196, 0.4);
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.terminal-lab__run:hover { background: rgba(78, 205, 196, 0.26); }
+.terminal-lab pre {
+  margin: 0;
+  padding: 1.15rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #D8E2EC;
+  overflow-x: auto;
+}
+.terminal-lab__out {
+  border-top: 1px dashed var(--line);
+  padding: 0.9rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--cyan);
+  background: rgba(78, 205, 196, 0.04);
+  min-height: 3.4rem;
+  white-space: pre-wrap;
+}
+
+/* ---------- 3. ABOUT: Warm Magazine Dossier & Panoramic Bay ---------- */
+body.page--about {
+  --bone: #F6EFE4;
+  --limestone: #EAE0CF;
+  --ink: #1A231E;
+  --ink-soft: #37433C;
+  --muted: #5A665E;
+  --accent: #C4572D;
+}
+body.page--about .site-nav { background: rgba(246, 239, 228, 0.9); }
+body.page--about .btn { background: var(--ink); color: var(--bone); }
+
+.dossier-head {
+  padding: calc(var(--nav-h) + var(--s5)) 0 var(--s4);
+  border-bottom: 1px solid var(--line-strong);
+}
+.dossier-head__grid {
+  width: var(--wrap);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: var(--s5);
+  align-items: end;
+}
+.dossier-head__kicker {
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: var(--s2);
+}
+.dossier-quote {
+  border-left: 3px solid var(--accent);
+  padding-left: var(--s3);
+  font-size: var(--fs-lede);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.panoramic-bay {
+  padding: var(--s5) 0;
+  background: var(--limestone);
+}
+.panoramic-bay__wrap {
+  width: var(--wrap);
+  margin: 0 auto;
+}
+.panoramic-bay__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s3);
+  margin-bottom: var(--s3);
+  flex-wrap: wrap;
+}
+.panoramic-bay .stage {
+  height: 58vh;
+  min-height: 380px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+}
+.panoramic-bay .stage__sticky { height: 100%; }
+.telemetry-strip {
+  margin-top: var(--s3);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s2);
+  background: var(--bone);
+  border: 1px solid var(--line-strong);
+  padding: var(--s2);
+  border-radius: 4px;
+}
+.telemetry-strip .live-panel__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  border: 0;
+  padding: 0.35rem 0.5rem;
+  border-left: 2px solid var(--line);
+}
+.telemetry-strip .live-panel__row.is-done {
+  border-left-color: var(--done-green);
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+  margin-top: var(--s3);
+}
+.work-card {
+  background: var(--limestone);
+  border: 1px solid var(--line);
+  padding: var(--s3);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s2);
+  transition: transform 0.3s var(--ease-out), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+.work-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 14px 30px rgba(26, 35, 30, 0.08);
+}
+.work-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.work-card__pill {
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(26, 35, 30, 0.08);
+}
+.work-card__pill--live {
+  background: rgba(46, 125, 82, 0.15);
+  color: var(--done-green);
+}
+
+/* ---------- 4. PRICING: Swiss Fintech Studio & Wave Canvas ---------- */
+body.page--pricing {
+  --bone: #F4F6FA;
+  --limestone: #E7ECF4;
+  --ink: #0F172A;
+  --ink-soft: #334155;
+  --muted: #64748B;
+  --accent: #2563EB;
+}
+body.page--pricing .site-nav { background: rgba(244, 246, 250, 0.9); }
+
+.pricing-hero {
+  position: relative;
+  background: #0F172A;
+  color: #F8FAFC;
+  padding: calc(var(--nav-h) + var(--s5)) 0 var(--s5);
+  overflow: hidden;
+}
+.pricing-hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.85;
+}
+.pricing-hero__inner {
+  position: relative;
+  z-index: 2;
+  width: var(--wrap);
+  margin: 0 auto;
+}
+.pricing-hero__inner p { color: #CBD5E1; max-width: 38rem; }
+
+.tier-cards {
+  width: var(--wrap);
+  margin: calc(-1 * var(--s3)) auto var(--s5);
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s3);
+}
+.tier-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 8px;
+  padding: var(--s3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+  transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+.tier-card:hover,
+.tier-card.is-selected {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 18px 40px rgba(37, 99, 235, 0.14);
+}
+.tier-card--featured {
+  border-top: 4px solid var(--accent);
+}
+.tier-card__badge {
+  align-self: flex-start;
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(37, 99, 235, 0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+.tier-card__price {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.tier-card__terms {
+  font-size: var(--fs-small);
+  color: var(--muted);
+  margin-top: auto;
+}
+
+.estimator {
+  width: var(--wrap);
+  margin: 0 auto var(--s5);
+  background: var(--limestone);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 8px;
+  padding: var(--s4);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--s4);
+  align-items: center;
+}
+.estimator__toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: var(--s2);
+}
+.addon-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.addon-toggle[aria-pressed="true"] {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+.estimator__summary {
+  background: #0F172A;
+  color: #F8FAFC;
+  padding: var(--s3);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.estimator__total {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 600;
+  color: #60A5FA;
+}
+
+/* ---------- 5. CONTACT: Midnight Indigo & Coral Signal Desk ---------- */
+body.page--contact {
+  --bone: #0F121D;
+  --limestone: #171C2E;
+  --ink: #F4F0E8;
+  --ink-soft: #C4C9D6;
+  --muted: #8E95A8;
+  --line: rgba(244, 240, 232, 0.14);
+  --line-strong: rgba(244, 240, 232, 0.32);
+  --accent: #FF6B4A;
+}
+body.page--contact .site-nav { background: rgba(15, 18, 29, 0.9); }
+body.page--contact .btn {
+  background: var(--accent);
+  color: #0F121D;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+body.page--contact .btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.signal-box {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: linear-gradient(160deg, #161B2E 0%, #0D101B 100%);
+  padding: var(--s3);
+  margin-bottom: var(--s3);
+  overflow: hidden;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.signal-box__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.signal-box__meta {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  color: var(--accent);
+  background: rgba(15, 18, 29, 0.78);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 107, 74, 0.35);
+  align-self: flex-start;
+}
+.signal-box__meta::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.desk-form-card {
+  background: var(--limestone);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: var(--s4);
+}
+body.page--contact .form-field input,
+body.page--contact .form-field select,
+body.page--contact .form-field textarea {
+  background: #0B0E18;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+@media (max-width: 60rem) {
+  .workbench__grid,
+  .dossier-head__grid,
+  .tier-cards,
+  .estimator,
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+  .workbench__sticky { position: static; }
+  .workbench__sticky .live-panel,
+  .telemetry-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {

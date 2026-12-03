@@ -20,27 +20,56 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","gsap":"https://esm.sh/gsap@3.12.5","gsap/ScrollTrigger":"https://esm.sh/gsap@3.12.5/ScrollTrigger","lenis":"https://esm.sh/lenis@1.1.14"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Aerolette","email":"hemanthg2607@gmail.com","telephone":"+91 86677 46311","areaServed":"IN"}</script>
 </head>
-<body>
+<body class="page--pricing">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="loader" id="loader" role="status"><p class="loader__word">Aerolette</p><div class="loader__bar"><i id="loader-bar"></i></div><p class="loader__note" id="loader-note">Setting the bench</p></div>
 <header class="site-nav"><div class="site-nav__inner"><a class="wordmark" href="index.html" data-transition>Aerolette</a><nav class="site-nav__links" aria-label="Main"><a href="index.html" data-transition>Home</a><a href="product.html" data-transition>Product</a><a href="about.html" data-transition>About</a><a href="pricing.html" data-transition aria-current="page">Pricing</a><a href="contact.html" data-transition>Contact</a></nav><a class="btn btn--small site-nav__cta" href="contact.html" data-transition>Book a demo</a></div></header>
 <main id="main">
-<section class="page-head"><div class="wrap pricing-intro">
-<h1 class="display display--page">Honest prices, no hidden fees.</h1>
-<p>What you see is what you pay. If a job needs something outside this list, we say so before we start.</p>
-</div></section>
-<section class="wrap price-section">
-<table class="price-table">
-<caption>Prices for websites, apps, software, domain and hosting</caption>
-<thead><tr><th scope="col">Tier</th><th scope="col">What it covers</th><th scope="col">Price</th><th scope="col">Terms</th></tr></thead>
-<tbody>
-<tr><th scope="row" data-label="Tier">Starter</th><td data-label="What it covers">One landing page</td><td data-label="Price" data-bind="prices.starter">₹3,999</td><td data-label="Terms">Starting price</td></tr>
-<tr class="price-table__row--featured"><th scope="row" data-label="Tier">Team</th><td data-label="What it covers">Business website</td><td data-label="Price" data-bind="prices.team">₹9,999</td><td data-label="Terms">One-time, launch offer for the first 2 clients, ₹14,999 after</td></tr>
-<tr><th scope="row" data-label="Tier">Enterprise</th><td data-label="What it covers">Apps and software</td><td data-label="Price">Custom quote</td><td data-label="Terms">Quoted after one call</td></tr>
-<tr><th scope="row" data-label="Tier">Domain</th><td data-label="What it covers">Your own web address</td><td data-label="Price" data-bind="prices.domain">₹999</td><td data-label="Terms">Per year</td></tr>
-<tr><th scope="row" data-label="Tier">Hosting</th><td data-label="What it covers">Hosting and backups</td><td data-label="Price" data-bind="prices.hosting">₹1,999</td><td data-label="Terms">Per year</td></tr>
-</tbody>
-</table>
+<section class="pricing-hero">
+  <canvas class="pricing-hero__canvas" id="pricing-canvas" aria-hidden="true"></canvas>
+  <div class="pricing-hero__inner">
+    <h1 class="display display--page">Honest prices, no hidden fees.</h1>
+    <p>What you see is what you pay. Select a tier below to preview scope and add-ons.</p>
+  </div>
+</section>
+<section class="tier-cards" aria-label="Pricing tiers">
+  <article class="tier-card" data-tier="starter" tabindex="0">
+    <span class="tier-card__badge">Starter</span>
+    <h2>One landing page</h2>
+    <p class="tier-card__price" data-bind="prices.starter">₹3,999</p>
+    <p>Fast single-page site designed to turn visitors into WhatsApp or phone calls.</p>
+    <p class="tier-card__terms">Starting price · One-time</p>
+  </article>
+  <article class="tier-card tier-card--featured is-selected" data-tier="team" tabindex="0">
+    <span class="tier-card__badge">Launch Offer · First 2 clients</span>
+    <h2>Business website</h2>
+    <p class="tier-card__price" data-bind="prices.team">₹9,999</p>
+    <p>Complete multi-page business site built to fit your brand, copy, and workflow.</p>
+    <p class="tier-card__terms">One-time, ₹14,999 after first 2 clients</p>
+  </article>
+  <article class="tier-card" data-tier="enterprise" tabindex="0">
+    <span class="tier-card__badge">Enterprise</span>
+    <h2>Apps &amp; software</h2>
+    <p class="tier-card__price">Custom quote</p>
+    <p>Custom web apps, mobile apps, or internal tools scoped around your business.</p>
+    <p class="tier-card__terms">Quoted after one 20-minute call</p>
+  </article>
+</section>
+<section class="estimator" aria-label="Interactive price estimator">
+  <div>
+    <h2 class="h2">Add-on estimator</h2>
+    <p>Toggle annual domain and hosting to see your exact setup.</p>
+    <div class="estimator__toggles">
+      <button class="addon-toggle" type="button" data-addon="domain" aria-pressed="false">+ Domain (<span data-bind="prices.domain">₹999</span>/yr)</button>
+      <button class="addon-toggle" type="button" data-addon="hosting" aria-pressed="false">+ Hosting &amp; backups (<span data-bind="prices.hosting">₹1,999</span>/yr)</button>
+    </div>
+  </div>
+  <div class="estimator__summary">
+    <span class="caption" style="color:#94A3B8">Selected setup</span>
+    <div class="estimator__total" id="estimator-total">₹9,999</div>
+    <p id="estimator-breakdown" style="margin:0;font-size:var(--fs-small);color:#CBD5E1">Team business website (launch offer)</p>
+    <a class="btn" id="estimator-cta" href="contact.html?tier=team" data-transition style="margin-top:0.5rem;align-self:flex-start">Book with this setup</a>
+  </div>
 </section>
 <section class="wrap pricing-fine">
 <h2 class="h2">The fine print, in plain words.</h2>
@@ -51,5 +80,6 @@
 <section class="cta-band"><div class="wrap cta-band__inner"><h2>Start with a demo.</h2><a class="btn" href="contact.html" data-transition>Book a demo</a></div></section>
 <footer class="site-footer"><div class="wrap site-footer__inner"><span>Aerolette, web, app and software studio</span><nav aria-label="Footer"><a href="index.html" data-transition>Home</a><a href="product.html" data-transition>Product</a><a href="about.html" data-transition>About</a><a href="pricing.html" data-transition>Pricing</a><a href="contact.html" data-transition>Contact</a></nav><span><a href="mailto:hemanthg2607@gmail.com" data-bind="contact.email">hemanthg2607@gmail.com</a><br><a href="tel:+918667746311" data-bind="contact.phone">+91 86677 46311</a></span></div><div class="wrap"><p class="site-footer__fine">© 2026 Aerolette. Built by Aerolette in India.</p></div></footer>
 <script type="module" src="assets/js/core.js"></script>
+<script type="module" src="assets/js/motion.js"></script>
 </body>
 </html>
